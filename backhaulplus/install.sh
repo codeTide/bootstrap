@@ -28,5 +28,8 @@ if [[ ! -f $BHP_INSTALLER_PATH ]]; then
 fi
 
 info 'Starting the BackhaulPlus installer.'
-bash "$BHP_INSTALLER_PATH"
+(
+  cd "$BHP_CHECKOUT_DIR"
+  bash "$BHP_INSTALL_SCRIPT"
+)
 success 'BackhaulPlus installation completed.'

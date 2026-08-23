@@ -13,7 +13,8 @@ source "$BOOTSTRAP_DIR/lib/github.sh"
 
 readonly BHP_REPOSITORY_URL=${BHP_REPOSITORY_URL:-https://github.com/codeTide/BackhaulPlus.git}
 readonly BHP_CHECKOUT_DIR=${BHP_CHECKOUT_DIR:-/opt/BackhaulPlus}
-readonly BHP_INSTALL_SCRIPT=${BHP_INSTALL_SCRIPT:-install.sh}
+readonly BHP_INSTALL_SCRIPT=${BHP_INSTALL_SCRIPT:-scripts/install.sh}
+readonly BHP_INSTALLER_PATH="$BHP_CHECKOUT_DIR/$BHP_INSTALL_SCRIPT"
 
 trap github_forget_credentials EXIT
 
@@ -21,11 +22,11 @@ validate_bootstrap_environment
 github_authenticate_if_needed "$BHP_REPOSITORY_URL"
 github_checkout "$BHP_REPOSITORY_URL" "$BHP_CHECKOUT_DIR"
 
-if [[ ! -f $BHP_CHECKOUT_DIR/$BHP_INSTALL_SCRIPT ]]; then
-  error "BackhaulPlus installer not found: $BHP_CHECKOUT_DIR/$BHP_INSTALL_SCRIPT"
+if [[ ! -f $BHP_INSTALLER_PATH ]]; then
+  error "BackhaulPlus installer not found: $BHP_INSTALLER_PATH"
   exit 1
 fi
 
 info 'Starting the BackhaulPlus installer.'
-bash "$BHP_CHECKOUT_DIR/$BHP_INSTALL_SCRIPT"
+bash "$BHP_INSTALLER_PATH"
 success 'BackhaulPlus installation completed.'
